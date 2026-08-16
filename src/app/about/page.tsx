@@ -8,6 +8,7 @@ import Image from 'next/image'
 import ExperienceTimeline from '@/components/common/ExperienceTimelime'
 import { experience } from '@/utils/constant/Experience'
 import { LinkPreview } from '@/components/common/LinkPreview'
+import { FaDownload } from 'react-icons/fa'
 
 export default function About() {
   const fadeInAnimationVariants = {
@@ -26,7 +27,7 @@ export default function About() {
 
   return (
     <section className="text-black-primary">
-      <TextSection icon="😎" text="it's More About Me." />
+      <TextSection icon="about" text="More About Me." />
       <div className="mx-auto mb-12 mt-8 flex flex-col items-center justify-center md:gap-10 lg:flex-row">
         <div className="relative aspect-auto h-60 w-60 items-baseline justify-center rounded-3xl border-4 border-black-primary bg-yellow-primary object-cover shadow-image-card shadow-black-primary md:h-96 md:w-1/2 xl:w-96">
           <div className="absolute right-0 flex h-12 w-16 translate-x-8 translate-y-6 items-center justify-center rounded-t-xl rounded-br-xl border-4 border-black-primary bg-orange-primary shadow-image-card shadow-black-primary md:h-16 md:w-20">
@@ -108,26 +109,45 @@ export default function About() {
             </svg>
           </div>
           <Image
-            src={'/evan.png'}
+            src={'/evan.webp'}
             alt="Picture of the author"
             width={1000}
             height={1000}
             className="aspect-auto h-full w-full rounded-lg object-cover px-8"
           />
         </div>
-        <p className="mt-5 text-justify text-base text-secondary-text md:mt-0 lg:w-1/2 xl:text-lg">
-          Hi, my name is Evan, and I’m an{' '}
-          <b>Informatics Engineering</b> at Widyagama University.
-          Besides studying, I also work as a <b>freelancer.</b>{' '}
-          I have a strong passion for technology, particularly in <b>web development</b>.
-          and I’m always excited to learn more and improve my skills in this field.
-          <br />
-          <br />Currently, I am learning <b>ReactJS</b> for the <b>Front-End</b>{' '}
-          , and <b>NodeJS</b> for backend development.
-        </p>
+        <div className="mt-5 flex flex-col items-center gap-5 md:mt-0 md:items-start lg:w-1/2">
+          <p className="text-justify text-base text-secondary-text xl:text-lg">
+            Hi, I&apos;m <b>Evan Jamaq</b>, a final-year Informatics student at{' '}
+            <b>Universitas Widyagama Malang</b>. I have completed my thesis and
+            am currently awaiting graduation.
+            <br />
+            <br />
+            I have hands-on experience as a <b>Full-Stack Developer Intern</b>,
+            where I contributed to developing and maintaining a web-based system.
+            I am interested in <b>software engineering</b>,{' '}
+            <b>web development</b>, and <b>IT support</b>.
+            <br />
+            <br />
+            I enjoy building responsive web applications, solving technical
+            problems, and continuously improving my skills in technologies such
+            as <b>Laravel, JavaScript, React, Next.js, Node.js,</b> and{' '}
+            <b>MySQL</b>.
+          </p>
+          <a
+            href="/cv.pdf"
+            download="Evan-Jamaq-CV.pdf"
+            className="flex w-fit cursor-pointer items-center gap-2 rounded-xl border-2 border-black-primary bg-yellow-primary p-2 text-black-primary shadow-button shadow-black-primary hover:bg-orange-primary md:p-4"
+          >
+            <FaDownload aria-hidden="true" className="text-base md:text-xl" />
+            <span className="text-xs font-semibold sm:text-sm md:text-lg">
+              Download CV
+            </span>
+          </a>
+        </div>
       </div>
       <TextSection
-        icon="🎓"
+        icon="education"
         text="My Education"
         classNames="mb-10 text-center"
       />
@@ -137,9 +157,9 @@ export default function About() {
         ))}
       </div>
       <TextSection
-        icon="🎯"
+        icon="stack"
         classNames="mt-10 xl:mt-28"
-        text="Tech Stack That I Use."
+        text="Tech Stack I Use."
       />
       <div className="mt-5 flex flex-wrap justify-center justify-items-center gap-5 xl:gap-10 xl:px-40">
         {/* <TechTabs /> */}

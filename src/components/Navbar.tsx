@@ -4,14 +4,18 @@ import { useEffect, useState } from 'react'
 import { IconContext } from 'react-icons'
 import { RxHamburgerMenu } from 'react-icons/rx'
 import { RiCloseFill } from 'react-icons/ri'
+import {
+  FaHome,
+  FaMobileAlt,
+  FaTools,
+  FaUserAlt,
+} from 'react-icons/fa'
 import { twMerge } from 'tailwind-merge'
 import { logoLinks } from '@/utils/constant/LogoLinks'
 import TransitionLink from './common/transitionLink'
 import { Tooltip } from '@material-tailwind/react'
 import { usePathname, useRouter } from 'next/navigation'
 import { animatePageOut } from '@/utils/animation/animatePage'
-
-type Routes = '/about'  | '/project'
 
 export default function Navbar() {
   const [isActive, setIsActive] = useState(false)
@@ -20,17 +24,15 @@ export default function Navbar() {
   const router = useRouter()
 
   const navLinks = [
-    { name: '🚀 Home', href: '/' },
-    { name: '😎 About', href: '/about' },
-    { name: '⚒️ Project', href: '/project' },
-    { name: '📑 Resume', href: '/resume' },
-    { name: '📲 Contact', href: '/contact' },
+    { name: 'Home', href: '/', icon: FaHome },
+    { name: 'About', href: '/about', icon: FaUserAlt },
+    { name: 'Project', href: '/project', icon: FaTools },
+    { name: 'Contact', href: '/contact', icon: FaMobileAlt },
   ]
 
-  const navigationRoutes = {
+  const navigationRoutes: Record<string, string> = {
     '/about': '/project',
-    '/project': '/resume',
-    '/resume': '/contact',
+    '/project': '/contact',
   }
 
   const [navBg, setNavBg] = useState(false)
@@ -61,13 +63,18 @@ export default function Navbar() {
         )}
       >
         {navLinks.map((link, index) => (
-          <TransitionLink key={index} href={link.href} label={link.name} />
+          <TransitionLink
+            key={index}
+            href={link.href}
+            label={link.name}
+            icon={link.icon}
+          />
         ))}
       </ul>
       {navBg && (
         <div
           onClick={() => {
-            animatePageOut(navigationRoutes[pathName as Routes], router)
+            animatePageOut(navigationRoutes[pathName] ?? '/about', router)
           }}
           className={twMerge(
             'fixed top-0 my-4 hidden h-16 w-16 -rotate-120 cursor-pointer rounded-full border-4 border-black-primary bg-yellow-primary duration-150 hover:-rotate-90 md:right-16 md:block',
@@ -167,15 +174,21 @@ export default function Navbar() {
         )}
       >
         <ul className="m-5 flex h-fit w-full flex-col items-center gap-8 rounded-xl bg-gray-100 px-3 py-6 text-lg font-light">
-          {navLinks.map((link, index) => (
-            <li
-              key={index}
-              className="group relative w-fit cursor-pointer font-semibold text-[#616D8A]"
-            >
-              <span className="absolute bottom-0 h-1 w-0 rounded-md bg-orange-primary transition-all duration-300 ease-in-out group-hover:w-full"></span>
-              <a href={link.href}>{link.name}</a>
-            </li>
-          ))}
+          {navLinks.map((link, index) => {
+            const Icon = link.icon
+            return (
+              <li
+                key={index}
+                className="group relative w-fit cursor-pointer font-semibold text-[#616D8A]"
+              >
+                <span className="absolute bottom-0 h-1 w-0 rounded-md bg-orange-primary transition-all duration-300 ease-in-out group-hover:w-full"></span>
+                <a href={link.href} className="flex items-center gap-2">
+                  <Icon aria-hidden="true" className="text-base" />
+                  {link.name}
+                </a>
+              </li>
+            )
+          })}
           <div className="">
             <ul className="flex gap-4">
               {logoLinks.slice(0, 5).map((link, index) => {

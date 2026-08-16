@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import ScrambleText from '@/components/common/ScrambleText'
 import { useState, useRef } from 'react'
 import { cn } from '@/utils/styles/cn'
+import { FaRegHandPaper } from 'react-icons/fa'
 
 export default function Home() {
   const router = useRouter()
@@ -51,38 +52,42 @@ export default function Home() {
       >
         <h1 id="scramble" className="text-3xl font-bold md:text-6xl"></h1>
         <ScrambleText>Evan Jamaq</ScrambleText>
-        <h2 className="text-xl font-bold dark:text-white md:text-4xl">
-          Hi, Friends👋{' '}
+        <h2 className="flex items-center gap-2 text-xl font-bold dark:text-white md:text-4xl">
+          <span>Hi, Friends</span>
+          <FaRegHandPaper aria-hidden="true" className="text-yellow-primary" />
           <span className="hidden w-12 md:inline-block">
             <Image src={'/wave.gif'} alt="welcome" width={100} height={100} />
-          </span>{' '}
+          </span>
         </h2>
         <h2 className="text-xl font-bold dark:text-white md:text-3xl">
           I&apos;m{' '}
           <TypeAnimation
             sequence={[
-              'Front-End Developer',
-              5000,
-              'Back-End Developer',
-              5000,
-              'Fullstack Javascript',
-              5000,
+              'Software Engineer',
+              3000,
+              'Web Developer',
+              3000,
+              'IT Support',
+              3000,
             ]}
             wrapper="span"
             speed={40}
             cursor={true}
             repeat={Infinity}
-            style={{ fontSize: '1em', display: 'inline-block' }}
             className="text-orange-primary"
+            style={{ fontSize: '1em', display: 'inline-block' }}
           />
         </h2>
         <p className="max-w-lg text-center text-sm dark:text-white md:max-w-2xl md:text-left md:text-base">
-          I am a <b> Front-End Developer</b> from Indonesia, im still a beginner here in the world of programming and i have experience in{' '}
-          <b>Web Development</b> projects.
+          I am an Informatics graduate from Universitas Widyagama Malang with
+          experience in <b>full-stack web development</b>. I am interested in
+          developing responsive web applications, providing technical support,
+          and continuously learning new technologies.
         </p>
         <div className="flex gap-4">
           <a
-            onClick={() => animatePageOut('/resume', router)}
+            href="/cv.pdf"
+            download="Evan-Jamaq-CV.pdf"
             className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-black-primary bg-yellow-primary p-2 shadow-button shadow-black-primary hover:bg-orange-primary md:p-4"
           >
             <svg
@@ -93,7 +98,7 @@ export default function Home() {
               <path d="M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
             </svg>
             <p className="text-xs font-semibold sm:text-sm md:text-lg">
-              My Resume
+              Download CV
             </p>
           </a>
           <a

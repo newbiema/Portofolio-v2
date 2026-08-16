@@ -11,7 +11,7 @@ import { project } from '@/utils/interface/Project';
 export default function Project() {
   return (
     <div className="">
-      <TextSection icon="⚒️" text="It's My Projects." />
+      <TextSection icon="project" text="It's My Projects." />
       <div className="my-10 hidden justify-center md:flex">
         <GithubStats />
       </div>

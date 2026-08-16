@@ -1,14 +1,16 @@
 'use client'
 import { animatePageOut } from '@/utils/animation/animatePage'
 import { usePathname, useRouter } from 'next/navigation'
+import type { IconType } from 'react-icons'
 import { twMerge } from 'tailwind-merge'
 
 interface Props {
   href: string
   label: string
+  icon: IconType
 }
 
-const TransitionLink = ({ href, label }: Props) => {
+const TransitionLink = ({ href, label, icon: Icon }: Props) => {
   const router = useRouter()
   const pathname = usePathname()
 
@@ -29,7 +31,10 @@ const TransitionLink = ({ href, label }: Props) => {
           pathname === href && 'w-full',
         )}
       ></span>
-      <a>{label}</a>
+      <a className="flex items-center gap-2">
+        <Icon aria-hidden="true" className="text-base" />
+        {label}
+      </a>
     </li>
   )
 }

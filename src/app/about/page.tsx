@@ -118,20 +118,25 @@ export default function About() {
         </div>
         <div className="mt-5 flex flex-col items-center gap-5 md:mt-0 md:items-start lg:w-1/2">
           <p className="text-justify text-base text-secondary-text xl:text-lg">
-            Hi, I&apos;m <b>Evan Jamaq</b>, a final-year Informatics student at{' '}
-            <b>Universitas Widyagama Malang</b>. I have completed my thesis and
-            am currently awaiting graduation.
+            Hi, I&apos;m <b>Evan Jamaq</b>, an Informatics Engineering graduate
+            from <b>Universitas Widyagama Malang</b>.
+            <br />
+            <br />I have hands-on experience as a{' '}
+            <b>Full-Stack Developer Intern</b> at Klinik Widyagama Husada, where
+            I contributed to developing and maintaining web-based systems. I
+            also work as a <b>Freelance Web Developer</b>, building websites and
+            digital solutions for businesses and individuals.
             <br />
             <br />
-            I have hands-on experience as a <b>Full-Stack Developer Intern</b>,
-            where I contributed to developing and maintaining a web-based system.
-            I am interested in <b>software engineering</b>,{' '}
-            <b>web development</b>, and <b>IT support</b>.
+            Currently, I also work as a <b>Part-Time Coding Teacher</b> at
+            Timedoor Academy, where I teach programming fundamentals and help
+            students develop logical thinking and problem-solving skills.
             <br />
-            <br />
-            I enjoy building responsive web applications, solving technical
+            <br />I am passionate about{' '}
+            <b>software engineering, web development, and IT support</b>. I
+            enjoy building responsive web applications, solving technical
             problems, and continuously improving my skills in technologies such
-            as <b>Laravel, JavaScript, React, Next.js, Node.js,</b> and{' '}
+            as <b>PHP, Laravel, JavaScript, React.js, Node.js,</b> and{' '}
             <b>MySQL</b>.
           </p>
           <a
@@ -148,7 +153,7 @@ export default function About() {
       </div>
       <TextSection
         icon="education"
-        text="My Education"
+        text="My Experience"
         classNames="mb-10 text-center"
       />
       <div className="mx-auto mb-10 flex grid-cols-9 flex-col p-2 text-blue-50 md:grid">

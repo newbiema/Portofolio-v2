@@ -1,10 +1,10 @@
 export interface IProject {
-  title: string;
-  image?: string; // Optional jika gambar tidak ada
-  deskripsi?: string; // Optional jika deskripsi tidak ada
-  type: string;
-  demo?: string; // Optional jika demo tidak ada
-  repo?: string; // Optional jika repository tidak ada
+  title: string
+  image?: string // Optional jika gambar tidak ada
+  deskripsi?: string // Optional jika deskripsi tidak ada
+  type: string
+  demo?: string // Optional jika demo tidak ada
+  repo?: string // Optional jika repository tidak ada
 }
 
 export const project: IProject[] = [
@@ -16,6 +16,15 @@ export const project: IProject[] = [
       'Cuy Joki is a task-jockey website that provides a service where individuals can hire others to complete their assignments, including writing tasks, papers, theses, and more.',
     demo: 'https://cuyjoki.vercel.app/',
     repo: 'https://github.com/newbiema/cuy-joki-v1.1',
+  },
+
+  {
+    title: 'Cv Beres',
+    image: '1YtCxmnmypCY2k49YFp2U-ugDXvAKulEC',
+    type: 'Education',
+    deskripsi: 'Cv Beres adalah website untuk bikin Cv Ats Free',
+    demo: 'https://www.cvberes.site/',
+    repo: 'https://github.com/newbiema/CvBeres',
   },
 
   {
@@ -33,7 +42,7 @@ export const project: IProject[] = [
     type: 'E-Commerce',
     deskripsi:
       'Ayu Songket is a website for purchasing songket fabrics from North Tetebatu Village, East Lombok.',
-    demo : 'https://sora-top-up.vercel.app/',
+    demo: 'https://sora-top-up.vercel.app/',
     repo: 'https://github.com/newbiema/Sora-Top-Up/',
   },
   {
@@ -42,7 +51,7 @@ export const project: IProject[] = [
     type: 'E-Commerce',
     deskripsi:
       'Ayu Songket is a website for purchasing songket fabrics from North Tetebatu Village, East Lombok.',
-    demo : 'https://ayu-songket-tetebatu.vercel.app/',
+    demo: 'https://ayu-songket-tetebatu.vercel.app/',
     repo: 'https://github.com/newbiema/Ayu-Songket-Website',
   },
   {
@@ -69,7 +78,7 @@ export const project: IProject[] = [
     type: 'School',
     deskripsi:
       'Ayu Songket is a website for purchasing songket fabrics from North Tetebatu Village, East Lombok.',
-    demo : 'https://xii-ips-1-v2.vercel.app/',
+    demo: 'https://xii-ips-1-v2.vercel.app/',
     repo: 'https://github.com/newbiema/XII-IPS-1-v2',
   },
   {
@@ -78,7 +87,7 @@ export const project: IProject[] = [
     type: 'E-Commerce',
     deskripsi:
       'Ayu Songket is a website for purchasing songket fabrics from North Tetebatu Village, East Lombok.',
-    demo :'https://sukma-tailor.vercel.app/',
+    demo: 'https://sukma-tailor.vercel.app/',
     repo: 'https://github.com/newbiema/Sukma-Tailor',
   },
   {
@@ -99,4 +108,4 @@ export const project: IProject[] = [
     demo: 'https://ayam-betutu-walawe.vercel.app/',
     repo: 'https://github.com/newbiema/Ayam-Betutu',
   },
-];
+]

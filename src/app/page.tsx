@@ -79,10 +79,14 @@ export default function Home() {
           />
         </h2>
         <p className="max-w-lg text-center text-sm dark:text-white md:max-w-2xl md:text-left md:text-base">
-          I am an Informatics graduate from Universitas Widyagama Malang with
-          experience in <b>full-stack web development</b>. I am interested in
-          developing responsive web applications, providing technical support,
-          and continuously learning new technologies.
+          I am an Informatics Engineering graduate from{' '}
+          <b>Universitas Widyagama Malang</b> with hands-on experience in{' '}
+          <b>full-stack web development</b> and building web-based solutions. I
+          am also experienced in freelance web development and teaching
+          programming fundamentals. I am passionate about{' '}
+          <b>software engineering, web development, and IT support</b>, while
+          continuously improving my technical skills and exploring new
+          technologies.
         </p>
         <div className="flex gap-4">
           <a

@@ -19,7 +19,7 @@ export default function ExperienceTimeline({
   title: string
   date: string
   description: string
-  url: string
+  url?: string
 }) {
   return (
     <motion.div
@@ -53,13 +53,13 @@ export default function ExperienceTimeline({
   )
 }
 
-function DotTimeline({ type, url }: { type: string; url: string }) {
+function DotTimeline({ type, url }: { type: string; url?: string }) {
   return (
     <div className="relative col-start-5 col-end-6 mr-6 md:mx-auto md:mr-10">
       <div className="flex h-full w-6 items-center justify-center">
         <div className="pointer-events-none h-full w-1 bg-black-primary"></div>
       </div>
-      <LinkPreview url={url}>
+      <PreviewLink url={url}>
         <motion.div
           whileInView={{ scale: 1 }}
           initial={{ scale: 0 }}
@@ -85,7 +85,17 @@ function DotTimeline({ type, url }: { type: string; url: string }) {
             </svg>
           )}
         </motion.div>
-      </LinkPreview>
+      </PreviewLink>
     </div>
   )
+}
+
+function PreviewLink({
+  url,
+  children,
+}: {
+  url?: string
+  children: React.ReactNode
+}) {
+  return url ? <LinkPreview url={url}>{children}</LinkPreview> : <>{children}</>
 }
